@@ -1,0 +1,153 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-accent: 232 121 249;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #151021;
+  color: #f0eaf6;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background-attachment: fixed;
+}
+
+/* Fluid type — text scales with the viewport so it never clips on any screen size */
+.text-fluid-hero {
+  font-size: clamp(1.65rem, 2.4vw + 0.95rem, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.text-fluid-title {
+  font-size: clamp(1.15rem, 0.9vw + 0.85rem, 1.4rem);
+  line-height: 1.25;
+}
+.text-fluid-base {
+  font-size: clamp(1rem, 0.4vw + 0.9rem, 1.125rem);
+  line-height: 1.5;
+}
+.text-fluid-grade {
+  font-size: clamp(1.9rem, 3vw + 1rem, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-hint {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+.animate-pulse-hint {
+  animation: pulse-hint 1.6s ease-in-out infinite;
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+.screen-enter {
+  animation: screen-enter 0.35s ease-out;
+}
+
+.answer-eliminated {
+  text-decoration: line-through;
+  opacity: 0.45;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+::selection {
+  background-color: rgba(232, 121, 249, 0.35);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #151021;
+}
+::-webkit-scrollbar-thumb {
+  background: #3A2E50;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6E5F81;
+}
+
+@layer components {
+  .btn-3d {
+    @apply select-none border-b-4 active:border-b-0 active:translate-y-1 transition-transform;
+  }
+}
